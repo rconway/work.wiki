@@ -1,4 +1,6 @@
-
+---
+permalink: /EOEPCA/AAI
+---
 # Authentication and Authorization Infrastructure (AAI)
 
 ## Commercial Operator Identity Hub
