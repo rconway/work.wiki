@@ -27,6 +27,8 @@ If you're a service operator (provider of resources to the academic and research
 
 Enabling a service for eduGAIN login is accomplished by joining an existing eduGAIN member federation and registering a Service Provider with this federation. The member federation then, following its own procedures, exposes the Service Provider to the rest of the eduGAIN participating federations and their entities.
 
+The [Shibboleth Service Provider](https://www.shibboleth.net/products/service-provider/) existing implementation can be used as a starting point for the Service Provider. It is implemented and maintained by the Shibboleth Consortium. It’s the most common and popular SAML implementation in eduGAIN and it also includes most features relevant for eduGAIN. Therefore, this is generally the recommended SAML implementation to use. It works very well with Apache and IIS as web server. It requires root access because it requires the mod_shib web server module.
+
 ## Basic Federation Concept
 
 An (identity) federation is a group of organisations that agree on a set of common standards, policies and practices to issue and accept identity assertions. Identity assertions are issued by an Identity Provider (IdP) that authenticates a user (e.g. by password). The Identity assertions then are consumed by Service Provider (SP), which uses the attributes of that assertion to perform access control and to provide the user attributes to the web applications it protects.
@@ -60,7 +62,7 @@ Steps:
 1. User completes login details, and is redirected back to the Resource
 1. Resource decides whether to grant access to the authenticated user - based on the information provided by the Home Organisation in the auth flow
 
-![Auth Flow Example](auth-flow-example.png)
+![Auth Flow Example](/EOEPCA/auth-flow-example.png)
 
 See the [Medium Demo](https://www.switch.ch/aai/demo/medium/) and [Expert Demo](https://www.switch.ch/aai/demo/expert/) for more detailed versions of this flow.
 
