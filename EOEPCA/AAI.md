@@ -9,6 +9,28 @@ Useful links:
 * [AARC Blueprint Architecture](https://aarc-project.eu/architecture/)
 * [AARC Guidelines](https://aarc-project.eu/guidelines)
 
+Iterations of the AARC Blueprint Architecture:
+* [AARC-BPA-2016](https://aarc-project.eu/architecture/aarc-bpa-2016/)
+* [AARC-BPA-2017](https://aarc-project.eu/architecture/)
+
+The AARC website also provides [some useful training resources for basic learning](https://aarc-project.eu/training/):
+* [Turning web-based services into Service Providers of Identity Federations](https://aarc-project.eu/training/turning-web-based-services-into-service-providers-of-identity-federations/)
+* [Integrating your service with OpenID Connect](https://aarc-project.eu/training/integrating-your-service-with-openid-connect/)
+
+**Advanced requirements** (from use cases):
+* Community-based authorisation
+* Support for credential delegation
+* Support for attribute aggregation from multiple sources
+
+**Token Translation Services** translate identity tokens between different technologies. Token translation can be implemented as a central service or offered at an SPs site.
+
+**SP-IdP-Proxy (proxy)** is an emerging pattern within research and e-infrastructures. It is predominantly found in SAML installations. Towards the Identity Federations this proxy looks like any other SP, while towards the internal SPs it acts as an IdP. **_The TVUK Proposal includes this model (I think)._**<br>
+Internal services need to trust only a single Identity Provider, the IdP subcomponent of the SP-IdP Proxy.<br>
+The SP-IdP-Proxy can provide **attribute aggregation**, so that services will not have to implement complex technical solutions for supporting multiple Attribute Authorities.<br>
+Thus, connected SPs receive consistent/harmonised user identifiers and accompanying attribute sets that can be interpreted in a uniform way for authorisation purposes
+
+**Attribute Authority** - Provides additional project-related attributes (e.g. group membership, responsibilites) that are not provided by the user's home identity provider. Thus, the applications can fetch the identity from the user’s home organization database (IdP) and get the project related information from the common _Attribute Authority_.
+
 ## EduGain
 
 Useful sites:
@@ -29,6 +51,7 @@ Enabling a service for eduGAIN login is accomplished by joining an existing eduG
 The [Shibboleth Service Provider](https://www.shibboleth.net/products/service-provider/) existing implementation can be used as a starting point for the Service Provider. It is implemented and maintained by the Shibboleth Consortium. It’s the most common and popular SAML implementation in eduGAIN and it also includes most features relevant for eduGAIN. Therefore, this is generally the recommended SAML implementation to use. It works very well with Apache and IIS as web server. It requires root access because it requires the mod_shib web server module.
 
 ## Basic Federation Concept
+_This mostly came from the edutGAIN documentation._
 
 An (identity) federation is a group of organisations that agree on a set of common standards, policies and practices to issue and accept identity assertions. Identity assertions are issued by an Identity Provider (IdP) that authenticates a user (e.g. by password). The Identity assertions then are consumed by Service Provider (SP), which uses the attributes of that assertion to perform access control and to provide the user attributes to the web applications it protects.
 
@@ -44,6 +67,8 @@ Builds trust between the identity-providing institutions and service providers. 
 Inter-link Identity Federations, e.g. national federation inter-link for global reach, (ref. EduGain).<br>
 Services access an international audience - users that are trusted by their identity-providing institutions.<br>
 Service Providers need sign-up with only the inter-federation, rather than all participants seperately.
+
+**Attribute Authority** _(as an end-point service distict from Identity provision)_ is not really mentioned in the above - but it is defined in AARC. Often community services act as Attribute Authorities - providing a user's role within community collaborations/projects.
 
 ## A Typical Auth Flow (high-level)
 Taken from this [Simple Demo](https://www.switch.ch/aai/demo/simple/).
