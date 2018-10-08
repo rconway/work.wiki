@@ -62,7 +62,7 @@ Steps:
 1. User completes login details, and is redirected back to the Resource
 1. Resource decides whether to grant access to the authenticated user - based on the information provided by the Home Organisation in the auth flow
 
-![Auth Flow Example](/EOEPCA/auth-flow-example.png)
+![Auth Flow Example](EOEPCA/auth-flow-example.png)
 
 See the [Medium Demo](https://www.switch.ch/aai/demo/medium/) and [Expert Demo](https://www.switch.ch/aai/demo/expert/) for more detailed versions of this flow.
 
