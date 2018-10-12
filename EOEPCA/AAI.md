@@ -43,7 +43,7 @@ Useful links:
 * [How to benefit from interfederating through eduGAIN](https://www.youtube.com/watch?v=x1YhuFPxMz8)
 
 ### How to Join eduGAIN as Service Provider
-
+As a simple intro this description of [how to offer a service in eduGAIN](https://wiki.geant.org/display/eduGAIN/How+to+offer+a+service+in+eduGAIN) is a good start.<br>
 If you're a service operator (provider of resources to the academic and research community) and are looking for a way to allow higher education users to authenticate to your service via federated access, [you find on this page](https://wiki.geant.org/display/eduGAIN/How+to+Join+eduGAIN+as+Service+Provider) the relevant steps that describe how a service can be integrated with eduGAIN as a SAML Service Provider.
 
 Enabling a service for eduGAIN login is accomplished by joining an existing eduGAIN member federation and registering a Service Provider with this federation. The member federation then, following its own procedures, exposes the Service Provider to the rest of the eduGAIN participating federations and their entities.
