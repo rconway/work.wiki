@@ -1,4 +1,10 @@
 
 # EO Exploitation Platform Common Architecture (EOEPCA)
 
+## Domain Areas
+
 [Authentication and Authorization Infrastructure (AAI)](AAI)
+
+## Meetings
+
+[Pre-KO Meeting on 6 Nov 2018](Pre-KO%20Meeting%20-%206%20Nov%202018)
