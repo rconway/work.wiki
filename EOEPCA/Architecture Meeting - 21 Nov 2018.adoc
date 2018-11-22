@@ -1,0 +1,265 @@
+= Architecture Meeting - 21 Nov 2018
+:hardbreaks:
+Richard Conway <richard.conway@telespazio.com>
+v1.0, 22/11/2018
+
+Preliminary architectural design meeting to discuss the EO Exploitation Platform Common Architecture, with TVUK, ESA and CEDA.
+
+.Details...
+[horizontal]
+Date:: 21 Nov 2018
+Location:: Leonardo Office, London.
+
+.Attendees...
+[horizontal]
+TVUK:: Richard Conway, Simon Farman, Alex Hayward
+CEDA:: Phil Kershaw
+ESA:: Cristiano Lopes, Antonio Romeo
+
+== Meeting Notes
+
+=== Common Architecture Working Group
+
+.Three pilars
+* Federated Identity Management / Identity & Authorisation Management
+* Data Provision, Access Control & Accounting
+** Data provenance should not be forgotten
+** ARD (Analysis Ready Data) - based on L2 rather than L3/L4
+* Data Processing and Processing Chaining
+** How to federate processing platform -> platform ?
+
+=== Analysis Ready Data (ARD)
+
+Can delivered to users through data cubes.
+Provenance is important for 'more processed' data, such as ARD - since it has been through more steps it is increasingly important to know the details of each step, e.g. errors etc.
+- Ref. data models and sematic web regarding this
+
+=== Interesting Initiatives
+
+==== Open Science
+
+[quote, 'https://en.wikipedia.org/wiki/Open_science[Wikipedia]']
+Open science is the movement to make scientific research, data, and dissemination accessible to all levels of an inquiring society, amateur or professional,
+
+==== EVER-EST Virtual Research Environment
+
+Interesting approach from https://ever-est.eu/[EVER-EST] which defines Research Objects - the idea of which is to capture all aspects of a given research including data and processing etc. 
+
+==== Google Earch Engine
+
+[quote, 'https://earthengine.google.com/[Google]']
+A planetary-scale platform for Earth science data & analysis. Powered by Google's cloud infrastructure. See also <<dask>>.
+
+==== openEO
+
+[quote, 'http://openeo.org/[openEO]']
+openEO develops an open API to connect various clients to big EO cloud back-ends in a simple and unified way
+
+=== Data Access (Architecture)
+
+==== Comments on the data access architecture diagram
+
+S3 (object storage)::
+Should be provided as an access interface type.
+
+Adapters::
+Assume that the infrastructure, e.g. DIAS, provides the data as a mount point - hence no need for adapters.
+
+Terms & Conditions::
+The T&Cs should be enforced by the resource *owner*. Hence we (exploitation platform) are both:
+* Resource Provider
+E.g. user uploaded data, contributed processing services/apps, published results
+* Resource Consumer
+E.g. for data in the DIAS
+
++
+For example, data in the DIAS:
+* We include an indication in our catalogue that data requires acceptance of terms and conditions
+* We provide a link to the T&Cs acceptance page of the DIAS policy enforcement endpoint, through which the user accepts the T&Cs by interaction with the back-end services under the control of the DIAS
+* In this scenario the Exploitation Platform keeps out of the way - typically DIAS back-end services would use redirections to solicit input from the user
+* It would be assumed that the DIAS back-end system would keep a record (using the user's ID) of their acceptance of the terms
+* If the user attempts to access the data without having done this then we would expect an error accessing the data - which the explotation platform would handle with some (hopefully) helpful feedback to the user
+
++
+In the case where the Exploitation Platform is the resource owner then we need our own version of this approach.
+
+Resource Provider::
+In the case that we're the resource provider then the model is fairly standard:
+* registration
+* authenticate
+* policy enforcement (including T&Cs etc.)
+
+Blueprint for Access Control Model::
+This is a fairly standard approach - look it up. Related - RBAC (role based access control).
+
+=== Processing & Chaining
+
+==== User Tools data access approach
+
+Typically expect local disk.
+
+.For example,
+http://step.esa.int/main/toolboxes/snap/[SNAP]::
+Currently reads from local disk, but S3 (maybe) coming soon.
+Comprises a Java application (running native/locally) and an Engine that can either be local or remote (e.g. installed in Exploitation Platform).
+Often used to generate graphs from input data+analysis.
++
+So perhaps we offer *SNAP-as-a-service* - i.e. instantiate a snap engine in the exploitation platform (possibly on demand), with a client through a web browser.
+Similar approach can be adiopted for *Jupyter Notebook* <- actually easier as this is already a web application.
+
+Alternative example::
+A simple bespoke approach for image tiling in which GeoTIFFs are stored in S3 and accessed by the client mapping application through the S3 URL using HTTP Range-GET, with auth token in header.
+
+==== Types of processing job
+* On-demand
+* Systematic (scheduled or triggered)
+* Interactive
+** console
+** web application
+** remoted application
+
+==== WPS (Web Processing Service)
+
+The standard is very open - hence domain-specific profiles are needed to properly define these interfaces.
+
+PML (Plymouth Marine Laboratory) attempted standardisation of data types.
+
+WPS REST/json Interface::
+Testbed 13/14 are using a WPS REST/json interface - this was originally drafted by 52north, (Ref. "New generation web services", e.g. WFS/WPS).
+The REST approach provides the advantage of natural CRUD semantics via HTTP verbs: Create/Add (POST), Update (PUT) and Delete (DELETE) for processing services/apps.
+See Testbed 13/14 for the drafts of these REST/json standards.
++
+Once we are OGC members then , via the website, we can request to become 'Observers' to the ESA thread. Note that a Github account is required in order to get access to the docs that are being authored into Github.
+
+==== Processing Pipelines
+
+Instead of BPMN, Testbed 14 instead using CWL (Common Workflow Language) to define the processing pipelines.
+
+.Common Workflow Language
+* https://en.wikipedia.org/wiki/Common_Workflow_Language[Wikipedia]
+* https://www.commonwl.org/[Website]
+
+==== Processing Package
+
+The processing package should not be tied to Docker - instead it should be more generic and agnostic of this, i.e. the model should work equally well for other implementations.
+
+In generic terms we need:
+* Registry (for the tool/service)
+* Execution Engine 
+
+We could envisage the following concrete implementations that could be provided to users in the exploitation platform...
+
+.Processing Implementations
+|===
+|Implementation |Registry |Execution Engine
+
+|Docker
+|Docker Registry, e.g. DockerHub
+|Kubernetes
+
+|VM
+|Artefact Repository, e.g. Morpheus
+|VM Hosting, e.g. OpenStack
+
+|iPython Notebook
+|Notebook Repository
+|Jupyter Notebook Server
+|===
+
+
+==== Parallel Processing
+
+Need to be able to support parallel processing.
+Be careful with Docker containers which might not facilitate this.
+*The processing interfaces should be abstract such that it is transparent whether the processing is parallel or not.*
+
+==== Related Technologies
+
+.Remote Applications...
+
+RUSS::
+??? Mentioned by Phil K, but I must have the acronym wrong.
+
+http://guacamole.apache.org/[Guacamole]::
+Apache Guacamole is a clientless remote desktop gateway. It supports standard protocols like VNC, RDP, and SSH.
+We call it clientless because no plugins or client software are required.
+Thanks to HTML5, once Guacamole is installed on a server, all you need to access your desktops is a web browser.
+
+http://xpra.org/[Xpra]::
+Multi-platform screen and application forwarding system - "screen for X11".
+
+.Processing...
+
+[#dask]#https://docs.dask.org/en/latest/[Dask]#::
+Dask is a flexible library for parallel computing in Python.
++
+E.g http://pangeo.io/[Pangeo] uses the stack dask - python - xarray - jupyter...
++
+[#pangeo]
+image::http://pangeo.io/_images/pangeo_tech_1.png[title="Pangeo Technical Architecture",width=600]
+
+=== Use Cases
+
+The most common user request is:
+* specify an area of interest
+* specify a time of interest
+* specify the dataset(s) to use
+* initiate processing (or download the data)
+
+=== User Workspace
+
+Data Upload::
+User must upload the data with some metadata that describes it. This must be governed by some standard semantics to make the data usable within the system.
+
+Data Package::
+Describe all aspects of a user's work such that it can be repeated, e.g. somewhere else. Hence must describe all input data and processing/transformations etc. with proper identifiers/versions etc.
+
+=== TEPs
+
+==== TEP vs MEP
+
+Often the TEP might use the data provided by the MEP...
+
+----
++----------------------------+
+|            TEP             |
++----------+                 |
+|    MEP   |                 |
++----------+-----------------+
+| Resources (data + compute) |
++----------------------------+
+|       Data Generation      |
++----------------------------+
+----
+
+...as well as directly accessing data resources, e.g. in the DIAS.
+This model works better if the MEP and TEP are hosted in the same infrastructure, e.g. same DIAS.
+
+==== Food Security TEP
+
+See https://foodsecurity-tep.net/[website] to experiment with behaviour... 
+
+WMS::
+For example, how is the WMS service fed with data...
+* Collection -> linked to WMS
+* Processing output is directed to a specified collection
+
+=== Protocols and Services ?
+
+What are the Useful Services? Possibly...
+
+WMS::
+WCS::
+Protocols WMS/WCS imply data models.
+Image/SAR data implies GeoTIFF.
+
+openDAP::
+Implies netcdf and climate.
+
+...these can be used internally as an alternative to POSIX (e.g. block storage).
+Also can be presented upwards to higher level applications.
+
+### Deployment
+
+OpenStack::
+https://www.openstack.org/containers/leveraging-containers-and-openstack/[Leveraging Containers and OpenStack - A Comprehensive Review]
