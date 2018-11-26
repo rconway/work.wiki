@@ -259,7 +259,15 @@ Implies netcdf and climate.
 ...these can be used internally as an alternative to POSIX (e.g. block storage).
 Also can be presented upwards to higher level applications.
 
-### Deployment
+=== Identity and Authorisation
+
+Need to use to the correct/consistent terminology...
+In particular, my 'IdP Proxy' is more like a 'Relying Party' (ref. my slides), on the assumption that my IdP Proxy is part of the Expoitation Platform.
+Ref. the AARC Project which describes the IdP Proxy as a central resource <- Need to read the AARC docs again to properly understand this - as I interpreted the IdP Proxy as being part of each explotation platform.
+
+image::EOEPCA-Identity-and-Authorisation.jpg[AAI,600]
+
+=== Deployment
 
 OpenStack::
 https://www.openstack.org/containers/leveraging-containers-and-openstack/[Leveraging Containers and OpenStack - A Comprehensive Review]
