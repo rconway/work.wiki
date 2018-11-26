@@ -92,6 +92,29 @@ In the case that we're the resource provider then the model is fairly standard:
 Blueprint for Access Control Model::
 This is a fairly standard approach - look it up. Related - RBAC (role based access control).
 
+==== Data Standardisation
+
+The difficulty in providing Data Access comes from the lack of data standardisation:
+
+* Data formats
+* Data organisation
+
+==== Data Access Methods Surveys
+
+User requirements survey - Big Earth Data (ECMWF)::
+https://ec.europa.eu/eusurvey/runner/BigEarthData_UserSurvey
+
+Expert User Questionaire (openEO)::
+https://ec.europa.eu/eusurvey/runner/openEO_UserSurvey
+
++
+.Quick summary of most popular responses...
+* Datasets: Landsat 7/8, Sentinel 2
+* File format: GeoTIFF
+* Platforms: Amazon, Google Cloud / Earth Engine, Sentinel Hub
+* Languages: Python, R
+* Protocols: Google Earth Engine API, WCS, WMS/WMTS
+
 === Processing & Chaining
 
 ==== User Tools data access approach
@@ -133,7 +156,7 @@ Once we are OGC members then , via the website, we can request to become 'Observ
 
 ==== Processing Pipelines
 
-Instead of BPMN, Testbed 14 instead using CWL (Common Workflow Language) to define the processing pipelines.
+Instead of BPMN, Testbed 14 is instead using CWL (Common Workflow Language) to define the processing pipelines.
 
 .Common Workflow Language
 * https://en.wikipedia.org/wiki/Common_Workflow_Language[Wikipedia]
@@ -144,8 +167,13 @@ Instead of BPMN, Testbed 14 instead using CWL (Common Workflow Language) to defi
 The processing package should not be tied to Docker - instead it should be more generic and agnostic of this, i.e. the model should work equally well for other implementations.
 
 In generic terms we need:
+
+* Job specification format
+* App/tool packaging format
 * Registry (for the tool/service)
 * Execution Engine 
+
+Each of these would be specialised for each concrete implementation.
 
 We could envisage the following concrete implementations that could be provided to users in the exploitation platform...
 
@@ -166,6 +194,36 @@ We could envisage the following concrete implementations that could be provided 
 |Jupyter Notebook Server
 |===
 
+==== Containers as Portable Applications
+
+Security::
+A major concern for the hosting infrastructure, i.e. to not allow anything bad or malicious onto the system, and to protect users from each other.
+
+* Images can be signed by the author, and then verified by the hosting infrastructure
+* Additional checks can be made to 'scrub' the image to ensure it is safe
+
+Alternative https://www.sylabs.io/singularity/[Singularity]::
++
+[quote, 'https://en.wikipedia.org/wiki/Singularity_(software)[Wikipedia]']
+One of the main uses of Singularity is to bring containers and reproducibility to scientific computing and the high-performance computing (HPC) world
++
+Better security than Docker.
+
+
+==== Jupyter Notebooks as Portable Applications
+
+Notebook Sharing::
+How to make these reusable as a shareable resources, so that they can be presented in the Application Catalogue / Registry to user. Possible problems:
+
+* Need to be careful of dependencies - perhaps using something like `requirements.txt`.
+* Also python versions.
+
+Portable Applications::
+The 'Application Deployment' model must work for Jupyter Notebooks as it does for Docker containers, i.e.:
+
+* packaging
+* deployment
+* execution engine
 
 ==== Parallel Processing
 
@@ -201,6 +259,7 @@ image::http://pangeo.io/_images/pangeo_tech_1.png[title="Pangeo Technical Archit
 === Use Cases
 
 The most common user request is:
+
 * specify an area of interest
 * specify a time of interest
 * specify the dataset(s) to use
@@ -271,3 +330,38 @@ image::EOEPCA-Identity-and-Authorisation.jpg[AAI,600]
 
 OpenStack::
 https://www.openstack.org/containers/leveraging-containers-and-openstack/[Leveraging Containers and OpenStack - A Comprehensive Review]
+
+=== Possible Future
+
+After the success of the Common Architecture, we might imagine a future in which the Data Centre is offering the standard services (such as WFS, WPS, etc.) that are described by the Common Architecture, and hence the TEPs can rely upon these and focus only on their specialist needs, i.e. the TEP layer becomes thiner.
+
+In this vision the TEPs might provide a tailored view onto:
+
+* Data discovery
+* Application discovery
+* Application registry
+
+=== Federation
+
+Federation is links established between cooperative platform where needed.
+Links (trust relationships) established on a case-by-case basis in response to a particular need.
+The important point is that the Common Architecture establishes common services, interfaces and identity that facilitate this federation.
+
+This requires a common governance that should be provided by the 'Network of EO Resources'.
+
+So the Network of EO Resources becomes...::
+* Common identity (access to resources)
+* Common discovery of resources
+* Common service layer for portability - underpinned by common standards
+
+Some Accepted Solutions::
+* FIM4R
+* ESGF
+* Open Science Cloud
+* EGI (Open Grid Initiative)
+
+See also::
+* Talk at Phi Week - Earth System (CNES) - interesting approach (centralised)
+* WGISS group
+* CEOS connected data assets
+
