@@ -225,6 +225,9 @@ The 'Application Deployment' model must work for Jupyter Notebooks as it does fo
 * deployment
 * execution engine
 
+Others::
+Similar to Jupyter notebook we might also consider services for SNAP, QGIS and RStudio.
+
 ==== Parallel Processing
 
 Need to be able to support parallel processing.
@@ -302,6 +305,9 @@ WMS::
 For example, how is the WMS service fed with data...
 * Collection -> linked to WMS
 * Processing output is directed to a specified collection
+
+Federation Example::
+The Food TEP interfacs to the Proba-V MEP.
 
 === Protocols and Services ?
 
