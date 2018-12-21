@@ -1,0 +1,9 @@
+= Processing & Chaining
+:hardbreaks:
+Richard Conway <richard.conway@telespazio.com>
+v1.0, in progress
+
+== Portable Applications
+
+Cloud Native Application Bundle::
+A spec for packaging distributed apps, https://cnab.io/[website - https://cnab.io/].
