@@ -1,0 +1,11 @@
+= My Sidebar
+
+This is the sidebar
+
+== Stuff
+
+Could put some more stuff in here
+
+== End
+
+This is the last bit
