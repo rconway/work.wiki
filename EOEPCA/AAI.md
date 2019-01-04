@@ -91,3 +91,52 @@ Steps:
 See the [Medium Demo](https://www.switch.ch/aai/demo/medium/) and [Expert Demo](https://www.switch.ch/aai/demo/expert/) for more detailed versions of this flow.
 
 The Medium Demo includes a usable example to follow in the browser, by attempting to access this [Shibboleth-protected demo resource](https://aai-demo.switch.ch/secure/).
+
+## XACML (eXtensible Access Control Markup Language)
+
+The standard defines a declarative fine-grained, attribute-based access control policy language, an architecture, and a processing model describing how to evaluate access requests according to the rules defined in policies - [ref. Wikipedia](https://en.wikipedia.org/wiki/XACML).
+
+Basic terminology:
+* PAP - Policy Administration Point - manages access authorization policies
+* PDP - Policy Decision Point - evaluates access requests against authorization policies before issuing access decisions
+* PEP - Policy Enforcement Point -  intercepts user's access request to a resource, makes a decision request to the PDP to obtain the access decision (i.e. access to the resource is approved or rejected), and acts on the received decision
+* PIP - Policy Information Point - system entity that acts as a source of attribute values (i.e. a resource, subject, environment)
+* PRP - Policy Retrieval Point - point where the XACML access authorization policies are stored, typically a database or the filesystem
+
+One or more attributes are attached to:
+* Subject - A subject element is the entity requesting access
+* Resource - The resource element is a data, service or system component
+* Action - An action element defines the type of access requested on the resource, e.g. read, delete, view, approve
+* Environment - Attributes that deal with time, location or dynamic aspects of the access control scenario
+
+See also:
+* ALFA - Abbreviated Language for Authorization -  is a pseudocode language used in the formulation of access-control policies - [ref. Wikipedia](https://en.wikipedia.org/wiki/ALFA_(XACML)).
+* IAM - Identity and Access Management - [ref. Wikipedia](https://en.wikipedia.org/wiki/Identity_management).
+
+## Open Identity Exchange
+
+Challenges - [Ref. Wikipedia](https://en.wikipedia.org/wiki/Open_Identity_Exchange):
+* Relying Parties must be able to trust that the Identity Provider is providing accurate data
+* Identity Providers must be able to trust that the Relying Party is legitimate (i.e. not a hacker, phisher, etc.)
+* Direct relying parties to identity provider trust agreements are a common solution, but are impossible to manage at Internet scale
+
+## Relevant RFCs
+
+* [RFC 2904 - AAA Authorization Framework](https://tools.ietf.org/html/rfc2904)
+
+## Possible Technology Stack
+
+* OpenID Connect - providing authentication
+* OAuth - secure delegated access - ownership consent and access delegation
+* XACML - authorization policy standard - used to define the authorization policies
+
+## To Be Explored
+
+* API Gateway - (e.g. WSO2) handling of identity and authorisation
+* Testbed-14 - specifically related to federated identity
+* SAML
+  * SAML Spec - http://saml.xml.org/saml-specifications
+  * SAML Glossary - http://docs.oasis-open.org/security/saml/v2.0/saml-glossary-2.0-os.pdf
+* OpenID Connect - https://openid.net/connect/
+* OAuth 2.0 - https://tools.ietf.org/html/rfc6749
+* Shibboleth (builds on SAML 2.0)
