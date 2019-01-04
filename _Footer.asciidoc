@@ -1,0 +1,7 @@
+= My Footer
+
+This is my footer.
+
+== Extra Info
+
+Some more info in the footer.
