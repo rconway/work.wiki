@@ -20,7 +20,7 @@ ESA:: Cristiano Lopes, Antonio Romeo
 
 === Common Architecture Working Group
 
-.Three pilars
+.Three pilars:
 * Federated Identity Management / Identity & Authorisation Management
 * Data Provision, Access Control & Accounting
 ** Data provenance should not be forgotten
@@ -30,7 +30,7 @@ ESA:: Cristiano Lopes, Antonio Romeo
 
 === Analysis Ready Data (ARD)
 
-Can delivered to users through data cubes.
+Can be delivered to users through data cubes.
 Provenance is important for 'more processed' data, such as ARD - since it has been through more steps it is increasingly important to know the details of each step, e.g. errors etc.
 - Ref. data models and sematic web regarding this
 
@@ -45,7 +45,7 @@ Open science is the movement to make scientific research, data, and disseminatio
 
 Interesting approach from https://ever-est.eu/[EVER-EST] which defines Research Objects - the idea of which is to capture all aspects of a given research including data and processing etc. 
 
-==== Google Earch Engine
+==== Google Earth Engine
 
 [quote, 'https://earthengine.google.com/[Google]']
 A planetary-scale platform for Earth science data & analysis. Powered by Google's cloud infrastructure. See also <<dask>>.
