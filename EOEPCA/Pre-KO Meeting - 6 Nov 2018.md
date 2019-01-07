@@ -68,7 +68,7 @@ Typical ITT pack would include:
 
 What's important is the **Core Architecture**, i.e. the core APIs.
 
-For example, **the web interface (UI) is not so important** - it's only an example and would not be expected to be used by production systems, who would create their own custom UI to their own styling. **Suggested to use IGC Pilots to allow third-parties to develop UI against the EOEPCA public interfaces.**
+For example, **the web interface (UI) is not so important** - it's only an example and would not be expected to be used by production systems, who would create their own custom UI to their own styling. **Suggested to use OGC Pilots to allow third-parties to develop UI against the EOEPCA public interfaces.**
 
 Our (EOEPCA) users are the **developers** of new Exploitation Systems.
 
@@ -106,7 +106,7 @@ Ideally want an approach in which comments on the documentation can be made onli
 
 Approach needs further investigation.
 
-[Pangeo](https://pangeo.io/) - Phil K suggested that this has an interesting approach to documentation
+[Pangeo](https://pangeo.io/) - Phil K suggested that this has an interesting approach to documentation, using [Sphinx](http://www.sphinx-doc.org/en/master/).
 
 ## Typical End-User Tools
 
