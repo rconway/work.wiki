@@ -1,0 +1,17 @@
+
+buildscript {
+    dependencies {
+        classpath 'org.asciidoctor:asciidoctorj-pdf:1.5.0-alpha.15'
+    }
+}
+
+plugins {
+    id 'org.asciidoctor.convert' version '1.5.8.1'
+}
+
+asciidoctor {
+    backends 'html5', 'pdf'
+    sourceDir = file('.')
+}
+
+build.dependsOn 'asciidoctor'

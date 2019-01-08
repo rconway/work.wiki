@@ -7,4 +7,6 @@
  * in the user guide at https://docs.gradle.org/5.1/userguide/multi_project_builds.html
  */
 
-rootProject.name = '1'
+rootProject.name = 'work.wiki'
+
+include ':EOEPCA:meetings:2018.11.21.Architecture'
