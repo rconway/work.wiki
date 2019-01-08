@@ -1,16 +1,26 @@
 = Architecture Meeting - 21 Nov 2018
-:hardbreaks:
 Richard Conway <richard.conway@telespazio.com>
 v1.0, 22/11/2018
+:hardbreaks:
+:sectnums:
+:toc: preamble
+:toclevels: 4
+:toc-title: Contents
+:description: Meeting Notes 21 Nov 2018
+:keywords: meeting notes architecture
+:imagesdir: ./images
 
-Preliminary architectural design meeting to discuss the EO Exploitation Platform Common Architecture, with TVUK, ESA and CEDA.
+image::telespazio.png[float=right,width=200]
 
-.Details...
 [horizontal]
 Date:: 21 Nov 2018
 Location:: Leonardo Office, London.
 
-.Attendees...
+== Introduction
+
+Preliminary architectural design meeting to discuss the EO Exploitation Platform Common Architecture, with TVUK, ESA and CEDA.
+
+=== Attendees
 [horizontal]
 TVUK:: Richard Conway, Simon Farman, Alex Hayward
 CEDA:: Phil Kershaw
@@ -256,8 +266,9 @@ Dask is a flexible library for parallel computing in Python.
 +
 E.g http://pangeo.io/[Pangeo] uses the stack dask - python - xarray - jupyter...
 +
-[#pangeo]
-image::http://pangeo.io/_images/pangeo_tech_1.png[title="Pangeo Technical Architecture",width=600]
+[#pangeo,reftext='{figure-caption} {counter:figure-num}']
+.Pangeo Technical Architecture
+image::http://pangeo.io/_images/pangeo_tech_1.png[width=600]
 
 === Use Cases
 
