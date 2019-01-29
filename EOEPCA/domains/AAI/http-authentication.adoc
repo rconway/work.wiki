@@ -1,0 +1,41 @@
+
+= HTTP Authentication
+:toc:
+
+== HTTP Basic Auth
+
+Username and password.
+
+In basic HTTP authentication, a request contains a header field of the form `Authorization: Basic <credentials>`, where credentials is the base64 encoding of id and password joined by a colon.
+
+The BA mechanism provides no confidentiality protection for the transmitted credentials. They are merely encoded with Base64 in transit, but not encrypted or hashed in any way. Therefore, Basic Authentication is typically used in conjunction with HTTPS to provide confidentiality.
+
+Server-side::
+To unauthenticated requests, the server should return a response whose header contains a `HTTP 401 Unauthorized` status and a WWW-Authenticate field, such as `WWW-Authenticate: Basic realm="User Visible Realm", charset="UTF-8"`.
+
+Client-side::
+The Authorization field is constructed as follows:
+
+. The username and password are combined with a single colon (:). This means that the username itself cannot contain a colon.
+. The resulting string is encoded into an octet sequence. The character set to use for this encoding is by default unspecified, as long as it is compatible with US-ASCII, but the server may suggest use of UTF-8 by sending the charset parameter.
+. The resulting string is encoded using a variant of Base64.
+. The authorization method and a space (e.g. "Basic ") is then prepended to the encoded string.
+
++
+For example, if the browser uses Aladdin as the username and OpenSesame as the password, then the field's value is the base64-encoding of Aladdin:OpenSesame, or QWxhZGRpbjpPcGVuU2VzYW1l. Then the Authorization header will appear as: +
+`Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l`
+
+== Digest Access Auth
+
+It applies a hash function to the username and password before sending them over the network. In contrast, basic access authentication uses the easily reversible Base64 encoding instead of encryption, making it non-secure unless used in conjunction with TLS.
+
+RFC 2069 specifies roughly a traditional digest authentication scheme with security maintained by a server-generated nonce value. The authentication response is formed as follows (where HA1 and HA2 are names of string variables):
+```
+HA1 = MD5(username:realm:password)
+HA2 = MD5(method:digestURI)
+response = MD5(HA1:nonce:HA2)
+```
+
+A MD5 hash is a 16-byte value. The HA1 and HA2 values used in the computation of the response are the hexadecimal representation (in lowercase) of the MD5 hashes respectively.
+
+RFC 2069 was later replaced by RFC 2617 (HTTP Authentication: Basic and Digest Access Authentication), which introduced a number of optional security enhancements to digest authentication.
