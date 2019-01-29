@@ -1,0 +1,133 @@
+
+= OAuth 2.0 and OpenID Connect (OIDC)
+:toc:
+
+== Terminology
+
+Resource Owner::
+Owns the data in the resource server, e.g. end-user is the resource owner for their Facebook profile.
+
+Resource Server::
+The API which stores the data the application wants to access.
+
+Client::
+The application that wants to access your data. +
+Clients can be _Public_ or _Confidential_. A _Confidential Client_ can be trusted to store a secret, i.e. running in a protected area where end-users can't acees them, (typically server-side). Hence Javascript running in a browser would be regarded as _Public_ since the _secret_ is exposed. _Public_ clients are browsers, mobile apps and IoT devices. +
+Clients will register with the providing service to obtain their client ID and establish a trust relationship with the service.
+
+Authorization Server::
+The main engine of OAuth.
+
+== OAuth Tokens
+
+Access Tokens::
+The client uses _access tokens_ to access the Resource Server (API). They are meant to be short-lived (hours/mins not days) - designed for internet-scale - they can't be revoked and hence must be timed out. Public clients can get access tokens.
+
+Refresh Tokens::
+Longer-lived: days/months/years. Used to get new access tokens. Typically requires confidential clients with authentication. Refresh tokens can be revoked. *When revoking an application's access in a dashboard, you are killing its refresh token.*
+
+== Authorisation Server
+
+Tokens are retrieved from endpoints on the Authorisation Server:
+--
+* Authorise endpoint: `/auth`
+* Token endpoint: `/token`
+--
+Authorise Endpoint::
+Used to get consent and authorisation from the user. Returns an authorisation _Grant_ that indicates the user's consent.
+
+Token Endpoint::
+Processes the _Grant_ to issue the _refresh_ and _access_ tokens.
+
+The access token is used until it expires, at which point the _token_ endpoint is used with the _refresh_ token to obtain a new _access_ token. Compared to simple API keys, the use of refresh keys to achieve key rotation is more complex (for developers), but also more secure.
+
+== Channels
+
+The OAuth flows are conducted over the following channels...
+
+Front Channel::
+Redirections over the user's browser. For example, user's browser is redirected to authorisation server, user gives consent, and is redirected back through the browser with the grant provided to the client application (server-side).
+
+Back Channel::
+Tokens are consumed by the client application so that it can access resources on user's behalf. The back channel is an HTTP call directly from the client application to the resource server to exchange the authorisation grant for tokens.
+
+Use of these channels varies for different OAuth flows, depending on the device capabilities.
+
+== OAuth Flows
+
+Implicit Flow::
+[aka "2-legged"] All communication happens through the browser (front channel). +
+Optimised for browser-only public clients - typical use-case is SPA. +
+*Access token is returned directly from the authorisation request.* +
+Assumes the Resource Owner and Public Client are on the same device.
+
+Authorisation Code Grant Flow::
+[aka "3-legged"] Uses both the front and back channel. +
+Front channel is used by the client application to obtain an authorisation code grant. +
+Back channel is used by the client application to exchange the authorisation code grant for an access token (and optionally a refresh token). +
+Assumes the Resource Owner and Client Application are on separate devices. +
+*Most secure because you can authenticate th client to redeem the authorisation grant, and tokens are never passed through a user-agent.*
+
+Client Credential Flow::
+For server-to-server scenarios - back-channel only. +
+The client application is a Confidential client that is acting on their own (not on behalf of user) - like a service account scenario. Only the client's credentials are needed to complete the flow, to obtain the access token.
+
+Assertion Flow::
+Similar to the Client Credential Flow, but opening the door to federation. +
+Allows an Authorisation Server to trust authorisation grants from third parties such as SAML IdP. The Authorisation Server trusts the Identity Provider. The assertion is used to obtain an access token from the token endpoint. SAML assertions are short-lived, hence there are no refresh tokens in this flow and access tokens must be retrieved every time the assertion expires.
+
+Resource Owner Password Flow (legacy)::
+NOT RECOMMENDED. The client application is sent the username/password, which returns an access token from the Authorisation Server. Typically used with legacy native desktop applications supporting username/password, with an API that only supports OAuth.
+Assumes the Resource Owner and Public Client are on the same device.
+
+Device Flow (not in the OAuth spec)::
+There's no web browser, just a controller for something like a TV (the client is in the device). +
+A user code is returned from an authorisation request that must be redeemed by visiting a URL on a different device with a web browser to authorise. A back-channel flow is used by the client application (on the device) to poll for authorisation approval for an access token and optionally a refresh token. +
+*Also popular for CLI clients.*
+
+== Pseudo Authentication with OAuth 2.0
+
+In this flow (ref. Facebook Connect), a client accesses a `/me` endpoint with an access token. This fake endpoint was invented as a way of getting back a user profile with an access token. The ability to successful access the endpoint is used to infer that the user has authenticated in order to grant the authorisation. However, the access token should be opaque and should not carry user information - hence they are inferior in this capacity to SAML assertions.
+
+= OpenID Connect (OIDC)
+
+OpenID Connect combines the best parts of OAuth 2.0, Facebook Connect and SAML 2.0 - in an attempt to solve the pseudo-authentication problem.
+
+OIDC extends OAuth 2.0 with:
+--
+* A standard set of `scopes and claims` for identities, including: profile/email/address/phone
+* A signed `id_token` for the client
+* A `UserInfo` endpoint to fetch user attributes
+--
+
+Scopes::
+The required scopes are listed in request made to the `/auth` endpoint of the Authorisation Server. +
+For example...
+```
+GET https://accounts.google.com/o/oauth2/auth?
+scope=openid email&
+redirect_uri=https://app.my.site.com/oauth2/callback&
+response_type=code&
+client_id=abc123&
+state=xyz987
+```
+
+ID Token::
+A JSON Web Token (JWT) provided in the response ("id_token") from the `/token` endpoint of the Authorisation Server - in addition to the "access_token" and "refresh_token" response elements that are defined by OAuth 2.0. +
+For example...
+```
+{
+  "access_token": "hfgdhfghdgfhdgfhdg...",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "fjdhjfshdjfshd...",
+  "id_token": "hdsfhsdahdsfjkds..."
+}
+```
+
+OIDC is designed to be internet-scalable by making things dynamic:
+--
+* Dynamic discovery of OIDC provider from email address
+* Dynamic metadata download
+* Bring your own identity (BYOI)
+--
