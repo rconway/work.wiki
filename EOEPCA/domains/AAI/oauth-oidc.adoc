@@ -49,7 +49,7 @@ Front Channel::
 Redirections over the user's browser. For example, user's browser is redirected to authorisation server, user gives consent, and is redirected back through the browser with the grant provided to the client application (server-side).
 
 Back Channel::
-Tokens are consumed by the client application so that it can access resources on user's behalf. The back channel is an HTTP call directly from the client application to the resource server to exchange the authorisation grant for tokens.
+Tokens are consumed by the client application so that it can access resources on user's behalf. The back channel is an HTTP call directly from the client application to the authorisation server to exchange the authorisation grant for tokens.
 
 Use of these channels varies for different OAuth flows, depending on the device capabilities.
 
@@ -66,7 +66,7 @@ Authorisation Code Grant Flow::
 Front channel is used by the client application to obtain an authorisation code grant. +
 Back channel is used by the client application to exchange the authorisation code grant for an access token (and optionally a refresh token). +
 Assumes the Resource Owner and Client Application are on separate devices. +
-*Most secure because you can authenticate th client to redeem the authorisation grant, and tokens are never passed through a user-agent.*
+*Most secure because you can authenticate the client to redeem the authorisation grant, and tokens are never passed through a user-agent.*
 
 Client Credential Flow::
 For server-to-server scenarios - back-channel only. +
